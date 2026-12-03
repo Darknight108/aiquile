@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador · Portal Turístico de Aiquile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aguayo-ribbon" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Gestión de Contenidos · Aiquile</span>
+          <span class="brand-sub">Panel Administrador del Prototipo Web</span>
+        </div>
+      </a>
+
+      <div style="display:flex; gap:0.65rem; align-items:center;">
+        <button type="button" class="btn btn-soft btn-sm" id="btnResetLocal" style="display:none;">Restaurar datos demo</button>
+        <a class="btn btn-outline btn-sm" href="index.html">Ver portal público</a>
+        <button type="button" class="btn btn-soft btn-sm" id="btnLogout" style="display:none;">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-shell">
+    <!-- Login View -->
+    <section id="loginView" class="login-card">
+      <h1>Iniciar sesión</h1>
+      <p style="margin:0 0 1.25rem; color:var(--ink-muted); font-size:0.92rem;">
+        Administra lugares georreferenciados, horarios de atención, paradas, pasajes, festividades y testimonios del charango.
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Usuario</label>
+          <input type="text" id="loginUser" class="input" required autocomplete="username" value="admin" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Contraseña</label>
+          <input type="password" id="loginPass" class="input" required autocomplete="current-password" placeholder="Ingresa la contraseña" />
+        </div>
+        <div id="loginError" style="display:none; color:var(--danger); font-size:0.85rem; font-weight:600; margin-bottom:0.8rem;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al panel</button>
+      </form>
+
+      <div class="demo-hint">
+        <strong>Acceso para demostración académica (Seminario 1):</strong><br />
+        Usuario: <code>admin</code> · Contraseña: <code>aiquile2026</code>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" style="display:none;">
+      <div class="section-head" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="section-kicker" id="adminIdentity">Sesión activa</div>
+          <h1 class="section-title">Tablero de actualización turística y cultural</h1>
+        </div>
+        <button type="button" class="btn btn-accent" id="btnAddNew">+ Agregar nuevo registro</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num" id="admStatPlaces">0</div>
+          <div class="lbl">Lugares y horarios</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="admStatRoutes">0</div>
+          <div class="lbl">Rutas y tarifas</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="admStatFests">0</div>
+          <div class="lbl">Festividades</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="admStatStories">0</div>
+          <div class="lbl">Relatos y testimonios</div>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="places">Lugares y Horarios</button>
+        <button type="button" class="tab-btn" data-tab="routes">Transporte y Pasajes</button>
+        <button type="button" class="tab-btn" data-tab="festivities">Festividades</button>
+        <button type="button" class="tab-btn" data-tab="stories">Relatos y Testimonios</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table" id="adminTable">
+          <thead id="adminTableHead"></thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal CRUD -->
+  <div class="modal-backdrop" id="crudModal" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="crudModalTitle">Nuevo registro</h2>
+        <button type="button" class="modal-close" id="closeCrudModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="crudForm">
+        <div id="crudFields" class="form-grid"></div>
+        <div id="pickerContainer" style="display:none; margin:0.5rem 0 1rem;">
+          <label style="font-size:0.83rem; font-weight:700; color:var(--primary); display:block;">
+            Haz clic en el mapa de Aiquile para actualizar las coordenadas (lat / lng):
+          </label>
+          <div id="pickerMap" class="picker-map"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1rem;">
+          <button type="button" class="btn btn-soft" id="cancelCrudModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveCrudBtn">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="data-client.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

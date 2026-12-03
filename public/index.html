@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visita Aiquile · Capital Nacional del Charango</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aguayo-ribbon" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Visita Aiquile</span>
+          <span class="brand-sub">Capital Nacional del Charango · Cochabamba</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="#descubre">Descubre Aiquile</a>
+        <a class="nav-link" href="#como-llegar">¿Cómo llegar?</a>
+        <a class="nav-link" href="#mapa-servicios">Mapa y Servicios</a>
+        <a class="nav-link" href="#festividades">¿Cuándo venir?</a>
+        <a class="nav-link" href="#relatos">Cultura y Luthiers</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm" href="admin.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        Panel Admin
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Full-Bleed estilo Visit Cuenca con foto real de Aiquile -->
+    <section class="hero-cuenca">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow-hero">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Cono Sur de Cochabamba · Bolivia
+          </span>
+          <h1>Aiquile te espera: charangos, valles y tradición viva</h1>
+          <p class="lead">
+            Planifica tu visita con información clara y verificada: marca tu ubicación para saber cómo llegar desde Cochabamba, explora hoteles, restaurantes, museos e iglesias con horarios y contacto directo, y recorre la memoria cultural de los maestros luthiers.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#como-llegar">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              ¿No sabes cómo llegar?
+            </a>
+            <a class="btn btn-ghost-white" href="#mapa-servicios">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z" />
+              </svg>
+              Explorar mapa y servicios
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de 5 accesos rápidos estilo Visit Cuenca -->
+    <div class="container quick-dock-wrap">
+      <div class="quick-dock" role="navigation" aria-label="Accesos rápidos del visitante">
+        <button type="button" class="dock-item" data-jump="#como-llegar">
+          <span class="dock-icon" style="background:var(--cocha);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M4 20h16M7 16v4m10-4v4" />
+            </svg>
+          </span>
+          <strong>¿Cómo llegar?</strong>
+          <span>Paradas, minibuses y pasajes</span>
+        </button>
+
+        <button type="button" class="dock-item" data-jump="#mapa-servicios" data-filter="museo">
+          <span class="dock-icon" style="background:var(--primary);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+            </svg>
+          </span>
+          <strong>¿Qué visitar?</strong>
+          <span>Museo del Charango, plaza e iglesia</span>
+        </button>
+
+        <button type="button" class="dock-item" data-jump="#mapa-servicios" data-filter="alojamiento">
+          <span class="dock-icon" style="background:var(--gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2" />
+            </svg>
+          </span>
+          <strong>¿Dónde dormir?</strong>
+          <span>Hoteles y contacto directo</span>
+        </button>
+
+        <button type="button" class="dock-item" data-jump="#mapa-servicios" data-filter="restaurante">
+          <span class="dock-icon" style="background:var(--accent);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            </svg>
+          </span>
+          <strong>¿Dónde comer?</strong>
+          <span>Uchuku aiquileño y mercados</span>
+        </button>
+
+        <button type="button" class="dock-item" data-jump="#festividades">
+          <span class="dock-icon" style="background:var(--aguayo);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <strong>¿Cuándo venir?</strong>
+          <span>Feria del Charango y calendario</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mosaico fotográfico "Descubre Aiquile" estilo Visit Cuenca -->
+    <section id="descubre" class="section" style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Experiencias y patrimonio local</div>
+            <h2 class="section-title">Descubre Aiquile en cuatro miradas</h2>
+          </div>
+          <span style="font-size:0.86rem; color:var(--ink-muted);">
+            <strong id="statPlaces">—</strong> lugares georreferenciados · <strong id="statFestivities">—</strong> festividades registradas
+          </span>
+        </div>
+
+        <div class="discover-grid">
+          <article class="discover-card" data-jump="#mapa-servicios" data-filter="artesano">
+            <img src="img/luthier-museo.jpg" alt="Constructor mostrando su charango en el Museo del Charango de Aiquile" />
+            <div class="discover-overlay">
+              <span class="discover-tag">Patrimonio Luthier</span>
+              <h3>Museo y Talleres</h3>
+              <p>Cerca de 400 charangos y maestros constructores en madera de naranjillo.</p>
+            </div>
+          </article>
+
+          <article class="discover-card" data-jump="#festividades">
+            <img src="img/inauguracion-festival.jpg" alt="Inauguración de la Feria y Festival Nacional e Internacional del Charango en Aiquile" />
+            <div class="discover-overlay">
+              <span class="discover-tag" style="background:var(--aguayo);">Festival Nacional</span>
+              <h3>Feria del Charango</h3>
+              <p>Más de 15.000 visitantes cada año entre octubre y noviembre.</p>
+            </div>
+          </article>
+
+          <article class="discover-card" data-jump="#mapa-servicios" data-filter="restaurante">
+            <img src="img/gastronomia-aiquile.jpg" alt="Gastronomía tradicional aiquileña" />
+            <div class="discover-overlay">
+              <span class="discover-tag" style="background:var(--sage);">Sabores del Valle</span>
+              <h3>Gastronomía Típica</h3>
+              <p>Uchuku aiquileño, pastel de queso con jigote y ferias dominicales.</p>
+            </div>
+          </article>
+
+          <article class="discover-card" data-jump="#mapa-servicios" data-filter="plaza">
+            <img src="img/centro-sucre-campero.jpg" alt="Centro histórico de Aiquile en la intersección de calles Sucre y Campero" />
+            <div class="discover-overlay">
+              <span class="discover-tag" style="background:var(--cocha);">Centro Histórico</span>
+              <h3>Plaza, Iglesia y Calles</h3>
+              <p>Plaza Zenón Delgadillo, Catedral de San Pedro y arquitectura reconstruida.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo 1: ¿No sabes cómo llegar a Aiquile? -->
+    <section id="como-llegar" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Movilidad y orientación al viajero</div>
+            <h2 class="section-title">¿No sabes cómo llegar a Aiquile?</h2>
+            <p class="section-desc">
+              Marca tu ubicación con GPS, elige un punto de partida en Cochabamba o haz clic directamente en el mapa para conocer la parada de salida, líneas de minibuses, duración y precios de pasajes. Si ya te encuentras en Aiquile, te mostramos los lugares más cercanos.
+            </p>
+          </div>
+        </div>
+
+        <div class="route-layout">
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+              <button type="button" class="btn btn-cocha" id="btnUseGps">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+                  <circle cx="12" cy="12" r="8" />
+                </svg>
+                Usar mi ubicación (GPS)
+              </button>
+              <span style="font-size:0.84rem; color:var(--ink-muted);">o prueba desde:</span>
+            </div>
+
+            <div class="preset-row" aria-label="Puntos rápidos de ubicación">
+              <button type="button" class="chip" data-lat="-17.3936" data-lng="-66.1570">Plaza 14 de Septiembre (Cbba)</button>
+              <button type="button" class="chip" data-lat="-17.3994" data-lng="-66.1566">Terminal de Buses (Cbba)</button>
+              <button type="button" class="chip" data-lat="-17.4240" data-lng="-66.1430">Zona Sur / Av. Petrolera</button>
+              <button type="button" class="chip" data-lat="-18.2030" data-lng="-65.1795">Ya estoy en Aiquile</button>
+            </div>
+
+            <div id="routeMap" class="map-box" aria-label="Mapa de ruta hacia Aiquile"></div>
+            <p style="margin:0.6rem 0 0; font-size:0.8rem; color:var(--ink-muted);">
+              Haz clic en cualquier punto del mapa para recalcular tu ruta y distancia hacia la parada.
+            </p>
+          </div>
+
+          <div class="panel" id="routeResultPanel">
+            <div class="route-status-banner" id="routeBanner">
+              <h3 id="routeHeadline">Calculando orientación inicial...</h3>
+              <p id="routeSummary"></p>
+            </div>
+
+            <ol class="steps-list" id="routeSteps"></ol>
+
+            <h4 style="margin:0.5rem 0 0.65rem; font-size:0.95rem; color:var(--primary);" id="routeListTitle">
+              Opciones de transporte, paradas y tarifas referenciales
+            </h4>
+            <div class="route-cards" id="routeCards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo 2: Mapa Interactivo de Aiquile, Horarios y Contacto Directo -->
+    <section id="mapa-servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Directorio georreferenciado con contacto directo</div>
+            <h2 class="section-title">Dónde dormir, comer y visitar en Aiquile</h2>
+            <p class="section-desc">
+              Explora museos, plazas, iglesias, restaurantes, hoteles y talleres con sus horarios de atención y botones de contacto directo (WhatsApp o llamada telefónica) para reservar o consultar antes de ir.
+            </p>
+          </div>
+        </div>
+
+        <div class="directory-controls">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="placeSearch" class="input" placeholder="Buscar museo, hotel, uchuku, iglesia, artesano..." />
+          </div>
+
+          <div class="preset-row" id="categoryFilters" style="margin:0;">
+            <button type="button" class="chip active" data-cat="all">Todos</button>
+            <button type="button" class="chip" data-cat="museo">Museos</button>
+            <button type="button" class="chip" data-cat="plaza">Plaza</button>
+            <button type="button" class="chip" data-cat="iglesia">Iglesia</button>
+            <button type="button" class="chip" data-cat="restaurante">Restaurantes</button>
+            <button type="button" class="chip" data-cat="alojamiento">Alojamientos</button>
+            <button type="button" class="chip" data-cat="artesano">Artesanos</button>
+            <button type="button" class="chip" data-cat="naturaleza">Naturaleza</button>
+            <button type="button" class="chip" data-cat="transporte">Paradas</button>
+          </div>
+        </div>
+
+        <div class="directory-grid">
+          <div class="places-list" id="placesList" aria-live="polite"></div>
+          <div class="panel" style="padding:0.7rem;">
+            <div id="localMap" class="map-box map-box-tall" aria-label="Mapa urbano de Aiquile"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo 3: Calendario de Festividades -->
+    <section id="festividades" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Agenda cultural y religiosa</div>
+            <h2 class="section-title">¿Cuándo venir? Festividades y ferias</h2>
+            <p class="section-desc">
+              Calendario anual unificado para planificar tu visita fuera y dentro de la temporada del Festival del Charango.
+            </p>
+          </div>
+          <div class="preset-row" id="festivityFilters" style="margin:0;">
+            <button type="button" class="chip active" data-fcat="all">Todas</button>
+            <button type="button" class="chip" data-fcat="cultural">Cultural</button>
+            <button type="button" class="chip" data-fcat="religiosa">Religiosa</button>
+            <button type="button" class="chip" data-fcat="feria">Feria</button>
+            <button type="button" class="chip" data-fcat="comunitaria">Comunitaria</button>
+          </div>
+        </div>
+
+        <div class="cards-grid-3" id="festivitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Módulo 4: Relatos, Historia del Charango y Gastronomía -->
+    <section id="relatos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Narrativa cultural y memoria viva</div>
+            <h2 class="section-title">Historia del charango, artesanos y tradiciones</h2>
+            <p class="section-desc">
+              Crónicas, testimonios y contexto cultural elaborados desde la Comunicación Social para poner en valor la identidad del municipio.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-2" id="storiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Banda de Asistencia al Viajero estilo iTur Visit Cuenca -->
+    <section class="itur-band" aria-label="Asistencia al visitante">
+      <div class="container itur-grid">
+        <div>
+          <span class="eyebrow-hero" style="margin-bottom:0.65rem;">Información Turística Municipal</span>
+          <h2 style="font-family:var(--font-display); margin:0 0 0.5rem; font-size:1.75rem;">Asistencia al visitante en Aiquile</h2>
+          <p style="margin:0; color:rgba(255,255,255,0.86); font-size:0.95rem; max-width:56ch;">
+            Antes de viajar o al llegar al centro urbano, puedes comunicarte con la Casa de la Cultura y las oficinas municipales para confirmar horarios de apertura del Museo del Charango o coordinar visitas a talleres artesanales.
+          </p>
+        </div>
+
+        <div class="itur-cards">
+          <div class="itur-box">
+            <strong>GAM Aiquile / Casa de la Cultura</strong>
+            <span>Calle Sucre s/n, zona central</span>
+            <div style="margin-top:0.55rem;">
+              <a class="btn btn-accent btn-sm" href="tel:+59144343537">Llamar +591 4 4343537</a>
+            </div>
+          </div>
+          <div class="itur-box">
+            <strong>Actualización de datos</strong>
+            <span>¿Eres hotel, restaurante o artesano? Solicita el registro o edición de tu ficha directa.</span>
+            <div style="margin-top:0.55rem;">
+              <a class="btn btn-ghost-white btn-sm" href="admin.html">Ir al Panel Admin</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="aguayo-ribbon" aria-hidden="true"></div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-display); font-size:1.05rem;">Visita Aiquile · Prototipo de Comunicación Digital Turística y Cultural</strong>
+        <p>Seminario 1 — Carrera de Comunicación Social (Gestión 2026–2027). Inspirado en arquitectura de portales municipales andinos.</p>
+        <p>Fotografías reales de Aiquile vía Wikimedia Commons: Alesarcastic y EloyTigre (CC BY-SA 4.0), Jim McIntosh (CC BY 2.0).</p>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a class="btn btn-ghost-white btn-sm" href="#inicio">Subir</a>
+        <a class="btn btn-accent btn-sm" href="admin.html">Panel Administrador</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para lectura completa de relatos -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="storyModalTag">Historia</span>
+          <h2 id="storyModalTitle" style="margin-top:0.45rem;">Título del relato</h2>
+          <p id="storyModalMeta" style="margin:0.25rem 0 0; font-size:0.84rem; color:var(--ink-muted);"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeStoryModal" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <img id="storyModalImg" src="" alt="" style="width:100%; max-height:240px; object-fit:cover; border-radius:12px; margin-bottom:1rem; display:none;" />
+      <blockquote class="story-quote" id="storyModalQuote" style="margin-bottom:1rem;"></blockquote>
+      <div id="storyModalBody" style="display:grid; gap:0.85rem; font-size:0.96rem; color:var(--ink);"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="data-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

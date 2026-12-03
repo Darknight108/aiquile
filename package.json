@@ -1,0 +1,10 @@
+{
+  "name": "sistema-aiquile",
+  "version": "1.0.0",
+  "description": "Prototipo de comunicación digital en soporte web para la difusión turística y cultural del municipio de Aiquile",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
